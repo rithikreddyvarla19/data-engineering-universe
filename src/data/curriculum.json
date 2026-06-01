@@ -1,0 +1,527 @@
+{
+  "program": {
+    "name": "Data Engineering Universe",
+    "mission": "Complete mastery of the modern data engineering ecosystem through theory, implementation, architecture, tradeoffs, labs, projects, and production practice.",
+    "version": "1.0.0",
+    "masteryTarget": 92,
+    "cadence": "No fixed end date. Plans recalculate from available study hours, progress, retention, and weak areas."
+  },
+  "masteryDimensions": [
+    "Theory",
+    "Implementation",
+    "Architecture",
+    "Tradeoffs",
+    "Labs",
+    "Production",
+    "Interview"
+  ],
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "level": "Foundation",
+      "estimatedHours": 180,
+      "mission": "Build the computing, networking, operating system, API, version control, and software design base needed for serious data systems work.",
+      "domains": ["Computer Architecture", "Operating Systems", "Linux", "Bash", "Networking", "HTTP", "REST", "GraphQL", "APIs", "JSON", "XML", "YAML", "Git", "GitHub", "Design Patterns", "Software Engineering Principles"],
+      "tools": ["Linux", "Bash", "curl", "Git", "GitHub", "Docker CLI"],
+      "lessons": [
+        {"id": "foundations-001", "title": "Computer Architecture for Data Workloads", "hours": 8, "type": "Theory + Lab", "outputs": ["CPU, memory, disk, cache, and IO bottleneck map", "Benchmark notes"]},
+        {"id": "foundations-002", "title": "Operating Systems, Processes, Files, and Signals", "hours": 10, "type": "Theory + Lab", "outputs": ["Process inspection lab", "Filesystem permissions checklist"]},
+        {"id": "foundations-003", "title": "Linux and Bash for Pipeline Operators", "hours": 14, "type": "Implementation", "outputs": ["Shell toolkit", "Batch file processing scripts"]},
+        {"id": "foundations-004", "title": "Networking, HTTP, TLS, DNS, and Firewalls", "hours": 14, "type": "Architecture", "outputs": ["Network trace", "API latency investigation"]},
+        {"id": "foundations-005", "title": "REST, GraphQL, API Contracts, and Payload Formats", "hours": 16, "type": "Implementation", "outputs": ["API contract", "JSON, XML, YAML parser lab"]},
+        {"id": "foundations-006", "title": "Git, GitHub, Branching, Reviews, and Release Hygiene", "hours": 12, "type": "Lab", "outputs": ["Pull request workflow", "Release checklist"]},
+        {"id": "foundations-007", "title": "Design Patterns and Software Engineering Principles", "hours": 16, "type": "Theory + Implementation", "outputs": ["Pipeline pattern catalog", "Refactoring kata"]},
+        {"id": "foundations-008", "title": "Testing, Documentation, and Operational Readiness", "hours": 12, "type": "Production", "outputs": ["Runbook", "Smoke test suite"]}
+      ],
+      "labs": ["Build a Linux ingestion toolbox", "Trace an API request end to end", "Design a versioned data contract"],
+      "projects": ["Command-line data profiler", "GitHub API ingestion utility"],
+      "assessment": ["Explain IO-bound versus CPU-bound pipeline behavior", "Debug a failed Linux batch job", "Review an API contract for backward compatibility"]
+    },
+    {
+      "id": "sql-mastery",
+      "title": "SQL Mastery",
+      "level": "Core",
+      "estimatedHours": 240,
+      "mission": "Move from basic querying to expert query design, optimization, transactions, and production performance tuning.",
+      "domains": ["SELECT", "WHERE", "GROUP BY", "HAVING", "ORDER BY", "JOINS", "Subqueries", "CTEs", "Recursive CTEs", "Window Functions", "Execution Plans", "Indexing", "Partitioning", "Materialized Views", "Stored Procedures", "Transactions", "ACID", "Locking", "Concurrency", "Isolation Levels", "Performance Tuning"],
+      "tools": ["PostgreSQL", "SQL Server", "BigQuery", "Snowflake", "EXPLAIN"],
+      "lessons": [
+        {"id": "sql-001", "title": "Relational Algebra and Query Mental Models", "hours": 10, "type": "Theory", "outputs": ["Query execution sketch", "Join reasoning drills"]},
+        {"id": "sql-002", "title": "Filtering, Aggregation, Grouping, and HAVING", "hours": 14, "type": "Lab", "outputs": ["Metric queries", "Edge-case tests"]},
+        {"id": "sql-003", "title": "Joins, Subqueries, and CTEs", "hours": 18, "type": "Implementation", "outputs": ["Customer 360 SQL model", "Join correctness notes"]},
+        {"id": "sql-004", "title": "Recursive CTEs and Hierarchical Queries", "hours": 12, "type": "Advanced Lab", "outputs": ["Org graph traversal", "Bill-of-material query"]},
+        {"id": "sql-005", "title": "Window Functions from Basics to Expert", "hours": 22, "type": "Implementation", "outputs": ["Retention analysis", "Sessionization model"]},
+        {"id": "sql-006", "title": "Execution Plans and Query Optimization", "hours": 26, "type": "Production", "outputs": ["Plan review report", "Optimization before and after"]},
+        {"id": "sql-007", "title": "Indexing, Partitioning, and Materialized Views", "hours": 24, "type": "Architecture", "outputs": ["Physical design proposal", "Refresh strategy"]},
+        {"id": "sql-008", "title": "Transactions, ACID, Locks, and Isolation Levels", "hours": 22, "type": "Deep Dive", "outputs": ["Concurrency lab", "Isolation anomaly matrix"]},
+        {"id": "sql-009", "title": "Stored Procedures, Governance, and Maintainability", "hours": 12, "type": "Implementation", "outputs": ["Procedure template", "Change-management rubric"]}
+      ],
+      "labs": ["Optimize a 10x slower analytical query", "Implement SCD Type 2 in SQL", "Diagnose isolation anomalies"],
+      "projects": ["Warehouse query pack", "SQL performance tuning dossier"],
+      "assessment": ["Read an execution plan", "Defend an indexing strategy", "Explain ACID and isolation tradeoffs"]
+    },
+    {
+      "id": "python-mastery",
+      "title": "Python Mastery",
+      "level": "Core",
+      "estimatedHours": 220,
+      "mission": "Use Python as a production data engineering language, from fundamentals through async, multiprocessing, testing, packaging, and high-performance data processing.",
+      "domains": ["Syntax", "Functions", "OOP", "Error Handling", "Testing", "Logging", "Packages", "Async", "Threads", "Multiprocessing", "APIs", "Data Processing", "Performance Optimization", "pandas", "numpy", "requests", "sqlalchemy", "pyarrow", "polars", "pyspark"],
+      "tools": ["Python", "pytest", "ruff", "pandas", "polars", "pyarrow", "SQLAlchemy", "PySpark"],
+      "lessons": [
+        {"id": "python-001", "title": "Python Syntax, Types, Functions, and Modules", "hours": 14, "type": "Implementation", "outputs": ["Reusable utility package", "Type hints"]},
+        {"id": "python-002", "title": "Object-Oriented Pipeline Components", "hours": 14, "type": "Implementation", "outputs": ["Connector abstraction", "Strategy pattern lab"]},
+        {"id": "python-003", "title": "Error Handling, Logging, and Observability Hooks", "hours": 16, "type": "Production", "outputs": ["Structured logs", "Retry policy"]},
+        {"id": "python-004", "title": "Testing Data Code with pytest", "hours": 16, "type": "Lab", "outputs": ["Unit and integration test suite", "Fixtures"]},
+        {"id": "python-005", "title": "APIs, Requests, Pagination, and Rate Limits", "hours": 16, "type": "Implementation", "outputs": ["API extractor", "Backoff strategy"]},
+        {"id": "python-006", "title": "pandas, numpy, pyarrow, and polars", "hours": 28, "type": "Deep Lab", "outputs": ["Dataframe benchmark", "Parquet conversion pipeline"]},
+        {"id": "python-007", "title": "Async, Threads, and Multiprocessing", "hours": 22, "type": "Advanced Lab", "outputs": ["Concurrent extractor", "CPU parallel transform"]},
+        {"id": "python-008", "title": "SQLAlchemy and Database IO", "hours": 18, "type": "Implementation", "outputs": ["Repository layer", "Bulk load pattern"]},
+        {"id": "python-009", "title": "PySpark from Python", "hours": 28, "type": "Implementation", "outputs": ["Spark ETL job", "Performance notes"]}
+      ],
+      "labs": ["Build an API extractor", "Benchmark pandas versus polars", "Package a reusable data quality library"],
+      "projects": ["Production-grade Python ingestion framework", "Concurrent file profiler"],
+      "assessment": ["Explain Python concurrency tradeoffs", "Write testable data pipeline code", "Optimize a Python transform"]
+    },
+    {
+      "id": "de-fundamentals",
+      "title": "Data Engineering Fundamentals",
+      "level": "Core",
+      "estimatedHours": 210,
+      "mission": "Master the core vocabulary, lifecycle, pipeline designs, governance controls, quality systems, and metadata practices of data engineering.",
+      "domains": ["ETL", "ELT", "Batch Processing", "Stream Processing", "Data Pipelines", "Data Lifecycle", "Data Governance", "Data Quality", "Data Contracts", "Data Catalogs", "Metadata Management", "Data Lineage", "Data Observability", "Data Security"],
+      "tools": ["Airflow", "dbt", "Great Expectations", "DataHub", "OpenMetadata"],
+      "lessons": [
+        {"id": "fundamentals-001", "title": "ETL, ELT, and Pipeline Architecture", "hours": 18, "type": "Architecture", "outputs": ["Pattern comparison", "Pipeline blueprint"]},
+        {"id": "fundamentals-002", "title": "Batch, Microbatch, and Stream Processing", "hours": 18, "type": "Theory + Lab", "outputs": ["Latency and cost matrix", "Processing-mode decision tree"]},
+        {"id": "fundamentals-003", "title": "Data Lifecycle and Data Product Thinking", "hours": 14, "type": "Theory", "outputs": ["Lifecycle map", "Data product brief"]},
+        {"id": "fundamentals-004", "title": "Data Quality, Contracts, and Test Strategy", "hours": 24, "type": "Implementation", "outputs": ["Quality rule suite", "Contract schema"]},
+        {"id": "fundamentals-005", "title": "Catalogs, Metadata, and Lineage", "hours": 20, "type": "Architecture", "outputs": ["Metadata model", "Lineage graph"]},
+        {"id": "fundamentals-006", "title": "Data Security and Access Patterns", "hours": 16, "type": "Production", "outputs": ["Access matrix", "Encryption and masking notes"]},
+        {"id": "fundamentals-007", "title": "Data Observability and Incident Response", "hours": 20, "type": "Production", "outputs": ["SLO catalog", "Incident runbook"]}
+      ],
+      "labs": ["Write a data contract", "Build a lineage map", "Create a quality and observability suite"],
+      "projects": ["Enterprise pipeline design document", "Data quality operating model"],
+      "assessment": ["Choose ETL versus ELT", "Define pipeline SLOs", "Explain metadata value to platform teams"]
+    },
+    {
+      "id": "data-modeling",
+      "title": "Data Modeling",
+      "level": "Core",
+      "estimatedHours": 170,
+      "mission": "Design operational, analytical, and historical models with correct grain, dimensional thinking, normalization, Data Vault, and SCD discipline.",
+      "domains": ["ER Modeling", "Normalization", "Denormalization", "Star Schema", "Snowflake Schema", "Data Vault", "Kimball", "Fact Tables", "Dimensions", "SCD Types 0, 1, 2, 3, 4, 6"],
+      "tools": ["PostgreSQL", "dbt", "Diagramming", "Data Vault Builder concepts"],
+      "lessons": [
+        {"id": "modeling-001", "title": "ER Modeling, Keys, Grain, and Normalization", "hours": 18, "type": "Theory + Lab", "outputs": ["ERD", "Normalization decisions"]},
+        {"id": "modeling-002", "title": "Dimensional Modeling with Kimball", "hours": 26, "type": "Implementation", "outputs": ["Star schema", "Fact and dimension bus matrix"]},
+        {"id": "modeling-003", "title": "Snowflake Schema and Denormalization Tradeoffs", "hours": 14, "type": "Architecture", "outputs": ["Model comparison", "Query performance notes"]},
+        {"id": "modeling-004", "title": "Slowly Changing Dimensions Types 0, 1, 2, 3, 4, and 6", "hours": 26, "type": "Deep Lab", "outputs": ["SCD implementation pack", "Temporal test cases"]},
+        {"id": "modeling-005", "title": "Data Vault Hubs, Links, Satellites, and Raw Vault", "hours": 24, "type": "Architecture", "outputs": ["Vault model", "Historization rationale"]},
+        {"id": "modeling-006", "title": "Semantic Consistency and Metric Modeling", "hours": 16, "type": "Production", "outputs": ["Metric definitions", "Semantic layer notes"]}
+      ],
+      "labs": ["Model a subscription business", "Implement SCD Type 2 and Type 6", "Translate a star schema into Data Vault"],
+      "projects": ["Enterprise dimensional warehouse model", "Raw Vault and Business Vault prototype"],
+      "assessment": ["Identify grain", "Defend SCD choices", "Compare Kimball and Data Vault"]
+    },
+    {
+      "id": "cdc-incremental",
+      "title": "Incremental Loading and CDC",
+      "level": "Advanced Core",
+      "estimatedHours": 230,
+      "mission": "Teach full loads, incremental loads, CDC mechanisms, idempotency, replay, backfills, late data, and out-of-order data in extreme depth.",
+      "domains": ["Full Loads", "Incremental Loads", "Delta Loads", "Watermarking", "High Watermarks", "Low Watermarks", "CDC", "Debezium", "Kafka CDC", "Log-based CDC", "Trigger-based CDC", "Snapshot CDC", "Upserts", "Merge Operations", "Idempotency", "Deduplication", "Backfills", "Replay Mechanisms", "Late Arriving Data", "Out-of-Order Data"],
+      "tools": ["Debezium", "Kafka", "PostgreSQL WAL", "Delta Lake", "Apache Iceberg"],
+      "lessons": [
+        {"id": "cdc-001", "title": "Full, Incremental, Delta, and Snapshot Load Strategies", "hours": 20, "type": "Theory + Lab", "outputs": ["Load strategy matrix", "Failure-mode analysis"]},
+        {"id": "cdc-002", "title": "Watermarks, Checkpoints, and Time Semantics", "hours": 24, "type": "Deep Dive", "outputs": ["High and low watermark implementation", "Checkpoint table"]},
+        {"id": "cdc-003", "title": "Log-Based, Trigger-Based, and Snapshot CDC", "hours": 28, "type": "Architecture", "outputs": ["CDC mechanism comparison", "Source database impact review"]},
+        {"id": "cdc-004", "title": "Debezium and Kafka CDC Pipelines", "hours": 32, "type": "Implementation", "outputs": ["Debezium connector config", "Kafka topic design"]},
+        {"id": "cdc-005", "title": "Upserts, Merge Operations, and Idempotency", "hours": 26, "type": "Production Lab", "outputs": ["Merge job", "Idempotency test suite"]},
+        {"id": "cdc-006", "title": "Deduplication, Replay, and Backfills", "hours": 24, "type": "Production", "outputs": ["Replay protocol", "Backfill runbook"]},
+        {"id": "cdc-007", "title": "Late and Out-of-Order Data", "hours": 20, "type": "Advanced Lab", "outputs": ["Late event policy", "Correctness tests"]}
+      ],
+      "labs": ["Build a watermarking framework", "Implement Debezium to Kafka CDC", "Replay a failed day without duplicates"],
+      "projects": ["CDC platform using Debezium and Kafka", "Idempotent lakehouse merge service"],
+      "assessment": ["Explain CDC source impact", "Design replay-safe pipelines", "Handle out-of-order events"]
+    },
+    {
+      "id": "warehousing",
+      "title": "Data Warehousing and Lakehouse",
+      "level": "Core Platform",
+      "estimatedHours": 210,
+      "mission": "Design OLTP-to-OLAP analytical platforms using warehouse, medallion, lakehouse, and data mart patterns across Snowflake, Redshift, Synapse, BigQuery, and Fabric Warehouse.",
+      "domains": ["Warehouse Architecture", "OLTP", "OLAP", "Medallion Architecture", "Lakehouse Architecture", "Data Marts", "Snowflake", "Redshift", "Synapse", "BigQuery", "Fabric Warehouse"],
+      "tools": ["Snowflake", "Amazon Redshift", "Azure Synapse", "BigQuery", "Microsoft Fabric Warehouse"],
+      "lessons": [
+        {"id": "warehouse-001", "title": "OLTP, OLAP, and Analytical Workload Separation", "hours": 14, "type": "Theory", "outputs": ["Workload comparison", "Architecture notes"]},
+        {"id": "warehouse-002", "title": "Warehouse Architecture and Data Mart Design", "hours": 22, "type": "Architecture", "outputs": ["Warehouse blueprint", "Mart boundary design"]},
+        {"id": "warehouse-003", "title": "Medallion Architecture and Lakehouse Patterns", "hours": 24, "type": "Architecture", "outputs": ["Bronze, silver, gold design", "Lakehouse quality gates"]},
+        {"id": "warehouse-004", "title": "Snowflake, Redshift, Synapse, and BigQuery Tradeoffs", "hours": 28, "type": "Tradeoff Study", "outputs": ["Platform comparison matrix", "Cost and scaling notes"]},
+        {"id": "warehouse-005", "title": "Fabric Warehouse and OneLake Integration", "hours": 18, "type": "Implementation", "outputs": ["Fabric logical architecture", "Warehouse serving pattern"]},
+        {"id": "warehouse-006", "title": "Warehouse Governance, Cost, and Performance Operations", "hours": 20, "type": "Production", "outputs": ["Cost guardrails", "Workload management plan"]}
+      ],
+      "labs": ["Design a medallion pipeline", "Create a data mart", "Tune a warehouse workload"],
+      "projects": ["Lakehouse platform", "Modern warehouse migration proposal"],
+      "assessment": ["Compare cloud warehouses", "Explain medallion quality gates", "Design data marts for domains"]
+    },
+    {
+      "id": "big-data",
+      "title": "Big Data Foundations",
+      "level": "Platform",
+      "estimatedHours": 130,
+      "mission": "Understand the Hadoop ecosystem and the distributed storage and compute ideas that shaped modern data platforms.",
+      "domains": ["Hadoop", "HDFS", "Hive", "YARN", "MapReduce"],
+      "tools": ["Hadoop", "Hive", "YARN"],
+      "lessons": [
+        {"id": "bigdata-001", "title": "Distributed Storage, HDFS, Blocks, and Replication", "hours": 18, "type": "Theory + Lab", "outputs": ["HDFS architecture map", "Failure tolerance notes"]},
+        {"id": "bigdata-002", "title": "YARN and Cluster Resource Management", "hours": 14, "type": "Architecture", "outputs": ["Resource allocation sketch", "Queue policy"]},
+        {"id": "bigdata-003", "title": "MapReduce Execution Model", "hours": 18, "type": "Implementation", "outputs": ["MapReduce job", "Shuffle explanation"]},
+        {"id": "bigdata-004", "title": "Hive Tables, Metastore, and SQL on Hadoop", "hours": 18, "type": "Implementation", "outputs": ["Hive external table", "Partitioning lab"]},
+        {"id": "bigdata-005", "title": "Legacy Hadoop to Modern Lakehouse Migration", "hours": 16, "type": "Architecture", "outputs": ["Migration plan", "Risk register"]}
+      ],
+      "labs": ["Run a MapReduce word count", "Create Hive partitions", "Map Hadoop concepts to Spark and lakehouse"],
+      "projects": ["Legacy Hadoop modernization assessment"],
+      "assessment": ["Explain HDFS failure tolerance", "Describe shuffle cost", "Plan a Hive migration"]
+    },
+    {
+      "id": "spark",
+      "title": "Apache Spark",
+      "level": "Advanced Core",
+      "estimatedHours": 260,
+      "mission": "Master Spark Core, Spark SQL, PySpark, DataFrames, RDDs, optimization, Structured Streaming, and Delta Lake.",
+      "domains": ["Spark Core", "Spark SQL", "PySpark", "DataFrames", "RDDs", "Optimization", "Spark Streaming", "Structured Streaming", "Delta Lake"],
+      "tools": ["Apache Spark", "PySpark", "Databricks", "Delta Lake"],
+      "lessons": [
+        {"id": "spark-001", "title": "Spark Architecture, Drivers, Executors, Jobs, Stages, and Tasks", "hours": 22, "type": "Theory + Visual", "outputs": ["Execution DAG map", "Cluster sizing notes"]},
+        {"id": "spark-002", "title": "DataFrames, Spark SQL, and Catalyst", "hours": 30, "type": "Implementation", "outputs": ["Spark SQL pipeline", "Catalyst plan annotations"]},
+        {"id": "spark-003", "title": "RDDs and Low-Level Transformations", "hours": 14, "type": "Deep Dive", "outputs": ["RDD lab", "Use-case boundary notes"]},
+        {"id": "spark-004", "title": "Partitioning, Shuffles, Broadcast Joins, and Skew", "hours": 32, "type": "Optimization", "outputs": ["Skew mitigation", "Join strategy benchmark"]},
+        {"id": "spark-005", "title": "File Formats, Delta Lake, and Storage Layout", "hours": 24, "type": "Implementation", "outputs": ["Delta table", "Optimize and vacuum plan"]},
+        {"id": "spark-006", "title": "Structured Streaming and Stateful Processing", "hours": 34, "type": "Advanced Lab", "outputs": ["Streaming job", "Checkpoint and watermark config"]},
+        {"id": "spark-007", "title": "Production Spark Operations", "hours": 22, "type": "Production", "outputs": ["Failure runbook", "Spark tuning checklist"]}
+      ],
+      "labs": ["Tune a slow Spark job", "Build a Delta medallion pipeline", "Run a stateful streaming aggregation"],
+      "projects": ["Lakehouse batch and streaming Spark platform"],
+      "assessment": ["Read a Spark physical plan", "Fix skew", "Explain checkpointing"]
+    },
+    {
+      "id": "streaming",
+      "title": "Streaming and Event-Driven Systems",
+      "level": "Advanced Core",
+      "estimatedHours": 240,
+      "mission": "Build real-time data platforms with Kafka, Kafka Connect, Kafka Streams, event-driven architecture, event sourcing, CQRS, and real-time pipelines.",
+      "domains": ["Kafka", "Kafka Connect", "Kafka Streams", "Event Driven Architecture", "Event Sourcing", "CQRS", "Real Time Pipelines"],
+      "tools": ["Apache Kafka", "Kafka Connect", "Kafka Streams", "Schema Registry", "ksqlDB"],
+      "lessons": [
+        {"id": "streaming-001", "title": "Kafka Brokers, Topics, Partitions, Replication, and Consumer Groups", "hours": 28, "type": "Theory + Lab", "outputs": ["Kafka cluster map", "Consumer lag analysis"]},
+        {"id": "streaming-002", "title": "Kafka Connect Source and Sink Pipelines", "hours": 24, "type": "Implementation", "outputs": ["Connector configuration", "Dead-letter handling"]},
+        {"id": "streaming-003", "title": "Schema Registry and Event Contracts", "hours": 18, "type": "Production", "outputs": ["Schema compatibility policy", "Contract tests"]},
+        {"id": "streaming-004", "title": "Kafka Streams and Stateful Processing", "hours": 26, "type": "Implementation", "outputs": ["Streams topology", "State store notes"]},
+        {"id": "streaming-005", "title": "Event-Driven Architecture, Event Sourcing, and CQRS", "hours": 26, "type": "Architecture", "outputs": ["Event model", "CQRS serving design"]},
+        {"id": "streaming-006", "title": "Exactly-Once, Ordering, Idempotency, and Reprocessing", "hours": 28, "type": "Deep Dive", "outputs": ["Ordering policy", "Idempotent consumer"]},
+        {"id": "streaming-007", "title": "Real-Time Pipeline Operations", "hours": 18, "type": "Production", "outputs": ["Lag SLO", "Incident playbook"]}
+      ],
+      "labs": ["Build a Kafka streaming platform", "Write an idempotent consumer", "Design schema evolution tests"],
+      "projects": ["Real-time analytics platform", "Event-sourced customer activity platform"],
+      "assessment": ["Explain partitions and ordering", "Design replay and DLQ strategy", "Compare event sourcing and CDC"]
+    },
+    {
+      "id": "open-table-formats",
+      "title": "Open Table Formats",
+      "level": "Advanced Platform",
+      "estimatedHours": 190,
+      "mission": "Teach Delta Lake, Apache Iceberg, and Apache Hudi deeply, including ACID transactions, schema evolution, time travel, compaction, CDC support, incremental reads, and partition evolution.",
+      "domains": ["Delta Lake", "Apache Iceberg", "Apache Hudi", "ACID Transactions", "Schema Evolution", "Time Travel", "Compaction", "CDC Support", "Incremental Reads", "Partition Evolution"],
+      "tools": ["Delta Lake", "Apache Iceberg", "Apache Hudi", "Spark", "Trino"],
+      "lessons": [
+        {"id": "tables-001", "title": "Why Open Table Formats Exist", "hours": 14, "type": "Theory", "outputs": ["Lake limitations summary", "Format comparison"]},
+        {"id": "tables-002", "title": "Delta Lake Transaction Log, Time Travel, and MERGE", "hours": 26, "type": "Implementation", "outputs": ["Delta MERGE lab", "Time travel demo"]},
+        {"id": "tables-003", "title": "Apache Iceberg Snapshots, Manifests, and Partition Evolution", "hours": 26, "type": "Deep Dive", "outputs": ["Iceberg table design", "Partition evolution test"]},
+        {"id": "tables-004", "title": "Apache Hudi Copy-on-Write, Merge-on-Read, and Incremental Reads", "hours": 24, "type": "Implementation", "outputs": ["Hudi ingestion table", "Incremental read job"]},
+        {"id": "tables-005", "title": "Compaction, Clustering, Vacuum, and File Management", "hours": 22, "type": "Production", "outputs": ["Maintenance schedule", "Small-file remediation"]},
+        {"id": "tables-006", "title": "CDC, Schema Evolution, and Governance with Table Formats", "hours": 20, "type": "Architecture", "outputs": ["CDC lakehouse design", "Schema evolution policy"]}
+      ],
+      "labs": ["Run Delta MERGE and time travel", "Create an Iceberg table with partition evolution", "Implement Hudi incremental reads"],
+      "projects": ["Open table format selection dossier", "Lakehouse maintenance automation"],
+      "assessment": ["Compare Delta, Iceberg, and Hudi", "Explain snapshot isolation", "Design compaction policy"]
+    },
+    {
+      "id": "orchestration",
+      "title": "Orchestration",
+      "level": "Core Platform",
+      "estimatedHours": 150,
+      "mission": "Design reliable workflows with Airflow, Dagster, and Prefect while mastering scheduling, dependencies, retries, sensors, assets, backfills, and observability.",
+      "domains": ["Airflow", "Dagster", "Prefect", "Scheduling", "Dependencies", "Retries", "Sensors", "Backfills", "Assets"],
+      "tools": ["Airflow", "Dagster", "Prefect"],
+      "lessons": [
+        {"id": "orch-001", "title": "Workflow Orchestration Principles", "hours": 12, "type": "Theory", "outputs": ["Workflow taxonomy", "Scheduling model"]},
+        {"id": "orch-002", "title": "Airflow DAGs, Operators, Sensors, and Backfills", "hours": 30, "type": "Implementation", "outputs": ["Production DAG", "Backfill runbook"]},
+        {"id": "orch-003", "title": "Dagster Assets and Software-Defined Assets", "hours": 22, "type": "Implementation", "outputs": ["Asset graph", "Materialization policy"]},
+        {"id": "orch-004", "title": "Prefect Flows, Deployments, and Work Pools", "hours": 18, "type": "Implementation", "outputs": ["Prefect deployment", "Retry strategy"]},
+        {"id": "orch-005", "title": "Operational Workflow Patterns", "hours": 20, "type": "Production", "outputs": ["SLA and alert plan", "Failure recovery guide"]}
+      ],
+      "labs": ["Create an Airflow DAG", "Model Dagster assets", "Backfill failed partitions"],
+      "projects": ["Enterprise orchestration platform blueprint"],
+      "assessment": ["Choose Airflow, Dagster, or Prefect", "Design backfills", "Explain asset-aware orchestration"]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "level": "Core Platform",
+      "estimatedHours": 240,
+      "mission": "Understand relational and NoSQL databases used by data engineers, including physical design, replication, query patterns, consistency, and serving tradeoffs.",
+      "domains": ["PostgreSQL", "MySQL", "SQL Server", "Oracle", "MongoDB", "Cassandra", "DynamoDB", "Redis", "Elasticsearch"],
+      "tools": ["PostgreSQL", "MySQL", "SQL Server", "Oracle", "MongoDB", "Cassandra", "DynamoDB", "Redis", "Elasticsearch"],
+      "lessons": [
+        {"id": "db-001", "title": "Relational Database Internals and Physical Design", "hours": 26, "type": "Deep Dive", "outputs": ["Storage and index notes", "Physical design proposal"]},
+        {"id": "db-002", "title": "PostgreSQL for Data Engineers", "hours": 28, "type": "Implementation", "outputs": ["Postgres schema", "Replication notes"]},
+        {"id": "db-003", "title": "MySQL, SQL Server, and Oracle Differences", "hours": 24, "type": "Tradeoff Study", "outputs": ["Dialect comparison", "Migration gotchas"]},
+        {"id": "db-004", "title": "MongoDB Document Modeling", "hours": 18, "type": "Implementation", "outputs": ["Document model", "Aggregation pipeline"]},
+        {"id": "db-005", "title": "Cassandra and DynamoDB Wide-Column Modeling", "hours": 26, "type": "Architecture", "outputs": ["Access-pattern-first model", "Consistency notes"]},
+        {"id": "db-006", "title": "Redis for Caching, Queues, and Feature Serving", "hours": 16, "type": "Implementation", "outputs": ["Cache strategy", "Eviction plan"]},
+        {"id": "db-007", "title": "Elasticsearch for Search and Log Analytics", "hours": 18, "type": "Implementation", "outputs": ["Index mapping", "Search pipeline"]}
+      ],
+      "labs": ["Design access patterns for DynamoDB", "Build a Postgres CDC source", "Create an Elasticsearch ingest pipeline"],
+      "projects": ["Polyglot persistence platform", "Operational database to warehouse replication design"],
+      "assessment": ["Choose relational versus NoSQL", "Explain consistency tradeoffs", "Design database extraction safely"]
+    },
+    {
+      "id": "modern-data-stack",
+      "title": "Modern Data Stack",
+      "level": "Applied Platform",
+      "estimatedHours": 190,
+      "mission": "Learn dbt, Snowflake, Databricks, managed ingestion, quality, observability, cataloging, and metadata tools used in modern data teams.",
+      "domains": ["dbt", "Snowflake", "Databricks", "Fivetran", "Airbyte", "Great Expectations", "Monte Carlo", "DataHub", "OpenMetadata"],
+      "tools": ["dbt", "Snowflake", "Databricks", "Fivetran", "Airbyte", "Great Expectations", "Monte Carlo", "DataHub", "OpenMetadata"],
+      "lessons": [
+        {"id": "mds-001", "title": "Modern Data Stack Reference Architecture", "hours": 14, "type": "Architecture", "outputs": ["Stack map", "Tool ownership model"]},
+        {"id": "mds-002", "title": "dbt Models, Tests, Docs, Sources, and Macros", "hours": 34, "type": "Implementation", "outputs": ["dbt project", "Documentation site"]},
+        {"id": "mds-003", "title": "Managed Ingestion with Fivetran and Airbyte", "hours": 20, "type": "Tradeoff Study", "outputs": ["Connector comparison", "Operational checklist"]},
+        {"id": "mds-004", "title": "Great Expectations and Data Quality Automation", "hours": 22, "type": "Implementation", "outputs": ["Expectation suite", "Validation report"]},
+        {"id": "mds-005", "title": "Monte Carlo and Data Observability", "hours": 16, "type": "Production", "outputs": ["Monitor plan", "Incident workflow"]},
+        {"id": "mds-006", "title": "DataHub and OpenMetadata Cataloging", "hours": 22, "type": "Implementation", "outputs": ["Catalog deployment plan", "Lineage ingestion"]}
+      ],
+      "labs": ["Build a dbt analytics layer", "Create quality checks", "Register assets in a catalog"],
+      "projects": ["Modern data stack project", "Analytics engineering operating model"],
+      "assessment": ["Explain dbt source freshness", "Choose ingestion tooling", "Design catalog adoption"]
+    },
+    {
+      "id": "aws",
+      "title": "AWS Data Engineering",
+      "level": "Cloud",
+      "estimatedHours": 220,
+      "mission": "Build data platforms on S3, Glue, Athena, Redshift, EMR, Kinesis, Lambda, IAM, and Lake Formation.",
+      "domains": ["S3", "Glue", "Athena", "Redshift", "EMR", "Kinesis", "Lambda", "IAM", "Lake Formation"],
+      "tools": ["AWS S3", "AWS Glue", "Athena", "Redshift", "EMR", "Kinesis", "Lambda", "IAM", "Lake Formation"],
+      "lessons": [
+        {"id": "aws-001", "title": "AWS Data Platform Architecture and IAM Foundations", "hours": 20, "type": "Architecture", "outputs": ["Account and IAM model", "Security boundaries"]},
+        {"id": "aws-002", "title": "S3 Data Lake Design, Layout, and Lifecycle", "hours": 22, "type": "Implementation", "outputs": ["S3 lake layout", "Lifecycle rules"]},
+        {"id": "aws-003", "title": "Glue Catalog, Glue Jobs, and Athena", "hours": 30, "type": "Implementation", "outputs": ["Glue crawler and job", "Athena queries"]},
+        {"id": "aws-004", "title": "Redshift Architecture and Performance", "hours": 24, "type": "Deep Dive", "outputs": ["Redshift schema", "WLM and sort key notes"]},
+        {"id": "aws-005", "title": "EMR and Spark on AWS", "hours": 24, "type": "Implementation", "outputs": ["EMR job design", "Cluster sizing"]},
+        {"id": "aws-006", "title": "Kinesis and Lambda Real-Time Patterns", "hours": 26, "type": "Streaming Lab", "outputs": ["Kinesis pipeline", "Lambda consumer"]},
+        {"id": "aws-007", "title": "Lake Formation Governance", "hours": 18, "type": "Production", "outputs": ["Permissions model", "Governance runbook"]}
+      ],
+      "labs": ["Create an S3 lake", "Run Glue ETL", "Build Kinesis to Redshift analytics"],
+      "projects": ["AWS end-to-end batch pipeline", "AWS real-time data platform"],
+      "assessment": ["Secure an S3 lake", "Choose Glue versus EMR", "Design Kinesis scaling"]
+    },
+    {
+      "id": "azure",
+      "title": "Azure Data Engineering",
+      "level": "Cloud",
+      "estimatedHours": 190,
+      "mission": "Build Azure data systems with Azure Data Factory, Synapse, Databricks, Event Hub, and ADLS.",
+      "domains": ["Azure Data Factory", "Azure Synapse", "Azure Databricks", "Event Hub", "ADLS"],
+      "tools": ["Azure Data Factory", "Azure Synapse", "Azure Databricks", "Event Hub", "ADLS"],
+      "lessons": [
+        {"id": "azure-001", "title": "Azure Data Platform Architecture", "hours": 16, "type": "Architecture", "outputs": ["Azure reference architecture", "Network and identity notes"]},
+        {"id": "azure-002", "title": "ADLS Layout, Security, and Lifecycle", "hours": 18, "type": "Implementation", "outputs": ["ADLS zone design", "Access policy"]},
+        {"id": "azure-003", "title": "Azure Data Factory Pipelines and Mapping Data Flows", "hours": 32, "type": "Implementation", "outputs": ["ADF pipeline", "Parameterized ingestion"]},
+        {"id": "azure-004", "title": "Synapse Dedicated and Serverless Patterns", "hours": 26, "type": "Tradeoff Study", "outputs": ["Synapse serving model", "Cost notes"]},
+        {"id": "azure-005", "title": "Azure Databricks Lakehouse", "hours": 28, "type": "Implementation", "outputs": ["Databricks medallion job", "Delta table design"]},
+        {"id": "azure-006", "title": "Event Hub Streaming Pipelines", "hours": 20, "type": "Streaming Lab", "outputs": ["Event Hub pipeline", "Consumer design"]}
+      ],
+      "labs": ["Build an ADF ingestion pipeline", "Run Azure Databricks transformations", "Process Event Hub streams"],
+      "projects": ["Azure lakehouse customer analytics platform"],
+      "assessment": ["Choose Synapse versus Databricks", "Secure ADLS", "Design ADF parameterization"]
+    },
+    {
+      "id": "fabric",
+      "title": "Microsoft Fabric",
+      "level": "Cloud Platform",
+      "estimatedHours": 210,
+      "mission": "Teach Fabric end to end: OneLake, Fabric Data Factory, Fabric Data Engineering, Warehouse, Lakehouse, Real-Time Intelligence, Notebooks, Pipelines, CI/CD, and Governance.",
+      "domains": ["OneLake", "Fabric Data Factory", "Fabric Data Engineering", "Fabric Warehouse", "Fabric Lakehouse", "Fabric Real-Time Intelligence", "Fabric Notebooks", "Fabric Pipelines", "Fabric CI/CD", "Fabric Governance"],
+      "tools": ["Microsoft Fabric", "OneLake", "Fabric Notebooks", "Fabric Pipelines", "Power BI"],
+      "lessons": [
+        {"id": "fabric-001", "title": "Fabric Architecture, Capacities, Workspaces, and OneLake", "hours": 22, "type": "Architecture", "outputs": ["Fabric tenant design", "Workspace strategy"]},
+        {"id": "fabric-002", "title": "Fabric Lakehouse and Warehouse Patterns", "hours": 28, "type": "Implementation", "outputs": ["Lakehouse design", "Warehouse serving layer"]},
+        {"id": "fabric-003", "title": "Fabric Data Factory and Pipelines", "hours": 24, "type": "Implementation", "outputs": ["Fabric pipeline", "Ingestion pattern"]},
+        {"id": "fabric-004", "title": "Fabric Notebooks and Data Engineering", "hours": 24, "type": "Lab", "outputs": ["Notebook transformation", "Reusable utility"]},
+        {"id": "fabric-005", "title": "Real-Time Intelligence", "hours": 22, "type": "Streaming Lab", "outputs": ["Real-time event design", "KQL exploration"]},
+        {"id": "fabric-006", "title": "Fabric CI/CD and Deployment Pipelines", "hours": 22, "type": "Production", "outputs": ["Deployment pipeline", "Release checklist"]},
+        {"id": "fabric-007", "title": "Fabric Governance, Security, and Cost Operations", "hours": 18, "type": "Production", "outputs": ["Governance model", "Capacity monitoring plan"]}
+      ],
+      "labs": ["Create a Fabric lakehouse", "Build a Fabric pipeline", "Deploy a Fabric workspace"],
+      "projects": ["Enterprise Fabric implementation"],
+      "assessment": ["Explain OneLake", "Choose Fabric warehouse versus lakehouse", "Design Fabric CI/CD"]
+    },
+    {
+      "id": "gcp",
+      "title": "GCP Data Engineering",
+      "level": "Cloud",
+      "estimatedHours": 190,
+      "mission": "Build Google Cloud data systems with BigQuery, Dataflow, Dataproc, Pub/Sub, Cloud Storage, and Composer.",
+      "domains": ["BigQuery", "Dataflow", "Dataproc", "Pub/Sub", "Cloud Storage", "Composer"],
+      "tools": ["BigQuery", "Dataflow", "Dataproc", "Pub/Sub", "Cloud Storage", "Composer"],
+      "lessons": [
+        {"id": "gcp-001", "title": "GCP Data Platform Architecture", "hours": 16, "type": "Architecture", "outputs": ["GCP reference architecture", "IAM model"]},
+        {"id": "gcp-002", "title": "Cloud Storage Lake Design", "hours": 16, "type": "Implementation", "outputs": ["Bucket layout", "Lifecycle and retention plan"]},
+        {"id": "gcp-003", "title": "BigQuery Architecture, Partitioning, Clustering, and Cost", "hours": 34, "type": "Deep Dive", "outputs": ["BigQuery model", "Cost tuning notes"]},
+        {"id": "gcp-004", "title": "Dataflow and Apache Beam", "hours": 28, "type": "Implementation", "outputs": ["Beam pipeline", "Windowing notes"]},
+        {"id": "gcp-005", "title": "Dataproc and Spark on GCP", "hours": 20, "type": "Implementation", "outputs": ["Dataproc job", "Cluster config"]},
+        {"id": "gcp-006", "title": "Pub/Sub Streaming and Composer Orchestration", "hours": 24, "type": "Streaming + Orchestration", "outputs": ["Pub/Sub pipeline", "Composer DAG"]}
+      ],
+      "labs": ["Run BigQuery optimization", "Build Dataflow pipeline", "Orchestrate with Composer"],
+      "projects": ["GCP batch and streaming analytics platform"],
+      "assessment": ["Explain BigQuery slots", "Choose Dataflow versus Dataproc", "Design Pub/Sub delivery semantics"]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps for Data Platforms",
+      "level": "Production",
+      "estimatedHours": 170,
+      "mission": "Operate data systems with Docker, Kubernetes, Terraform, CI/CD, GitHub Actions, and Jenkins.",
+      "domains": ["Docker", "Kubernetes", "Terraform", "CI/CD", "GitHub Actions", "Jenkins"],
+      "tools": ["Docker", "Kubernetes", "Terraform", "GitHub Actions", "Jenkins"],
+      "lessons": [
+        {"id": "devops-001", "title": "Docker Images, Compose, and Local Data Platforms", "hours": 22, "type": "Implementation", "outputs": ["Dockerfile", "Compose stack"]},
+        {"id": "devops-002", "title": "Kubernetes Deployments, Services, Jobs, and Config", "hours": 30, "type": "Implementation", "outputs": ["K8s manifests", "Job pattern"]},
+        {"id": "devops-003", "title": "Terraform for Data Infrastructure", "hours": 26, "type": "Implementation", "outputs": ["Terraform module skeleton", "State strategy"]},
+        {"id": "devops-004", "title": "CI/CD for Data Code and Pipelines", "hours": 24, "type": "Production", "outputs": ["GitHub Actions workflow", "Promotion model"]},
+        {"id": "devops-005", "title": "Jenkins and Enterprise Release Processes", "hours": 14, "type": "Tradeoff Study", "outputs": ["Jenkins pipeline", "Governance checklist"]},
+        {"id": "devops-006", "title": "Runtime Security, Secrets, and Environment Promotion", "hours": 18, "type": "Production", "outputs": ["Secret management plan", "Environment strategy"]}
+      ],
+      "labs": ["Containerize a pipeline", "Deploy an API to Kubernetes", "Build a GitHub Actions CI pipeline"],
+      "projects": ["Kubernetes data platform deployment", "Terraform landing zone blueprint"],
+      "assessment": ["Debug container failures", "Explain K8s config patterns", "Design CI/CD gates"]
+    },
+    {
+      "id": "architecture",
+      "title": "Data Architecture",
+      "level": "Enterprise",
+      "estimatedHours": 190,
+      "mission": "Design Lambda, Kappa, lakehouse, Data Mesh, Data Fabric, and domain-driven data platforms.",
+      "domains": ["Lambda Architecture", "Kappa Architecture", "Lakehouse", "Data Mesh", "Data Fabric", "Domain Driven Data Platforms"],
+      "tools": ["Architecture Decision Records", "C4 Model", "Event Storming", "Domain Modeling"],
+      "lessons": [
+        {"id": "arch-001", "title": "Architecture Decision Records and Data Platform Strategy", "hours": 14, "type": "Architecture", "outputs": ["ADR pack", "Platform principles"]},
+        {"id": "arch-002", "title": "Lambda and Kappa Architecture", "hours": 24, "type": "Tradeoff Study", "outputs": ["Pattern comparison", "Reference designs"]},
+        {"id": "arch-003", "title": "Lakehouse Architecture at Enterprise Scale", "hours": 26, "type": "Architecture", "outputs": ["Lakehouse blueprint", "Zone ownership model"]},
+        {"id": "arch-004", "title": "Data Mesh and Domain Ownership", "hours": 30, "type": "Enterprise", "outputs": ["Domain map", "Data product template"]},
+        {"id": "arch-005", "title": "Data Fabric, Metadata, and Automation", "hours": 20, "type": "Enterprise", "outputs": ["Data fabric design", "Metadata automation plan"]},
+        {"id": "arch-006", "title": "Domain-Driven Data Platforms", "hours": 20, "type": "Enterprise", "outputs": ["Bounded-context model", "Platform team topology"]}
+      ],
+      "labs": ["Write ADRs for platform choices", "Map domains for Data Mesh", "Design a data fabric metadata loop"],
+      "projects": ["Data mesh implementation", "Enterprise data platform architecture"],
+      "assessment": ["Choose Lambda versus Kappa", "Explain data product ownership", "Defend platform architecture"]
+    },
+    {
+      "id": "governance",
+      "title": "Data Governance and Security",
+      "level": "Enterprise",
+      "estimatedHours": 170,
+      "mission": "Implement governance, GDPR, HIPAA, access control, encryption, auditing, and compliance in data platforms.",
+      "domains": ["GDPR", "HIPAA", "Data Security", "Access Control", "Encryption", "Auditing", "Compliance"],
+      "tools": ["IAM", "Policy as Code", "Data Catalogs", "Masking", "Encryption"],
+      "lessons": [
+        {"id": "gov-001", "title": "Governance Operating Models and Stewardship", "hours": 18, "type": "Enterprise", "outputs": ["Governance charter", "Stewardship model"]},
+        {"id": "gov-002", "title": "GDPR, HIPAA, and Compliance Mapping", "hours": 24, "type": "Theory + Case Study", "outputs": ["Control matrix", "Retention map"]},
+        {"id": "gov-003", "title": "Access Control, RBAC, ABAC, and Entitlements", "hours": 24, "type": "Architecture", "outputs": ["Access model", "Entitlement workflow"]},
+        {"id": "gov-004", "title": "Encryption, Masking, Tokenization, and Secrets", "hours": 22, "type": "Production", "outputs": ["Encryption plan", "Masking strategy"]},
+        {"id": "gov-005", "title": "Auditing, Lineage, and Compliance Evidence", "hours": 20, "type": "Production", "outputs": ["Audit log design", "Evidence pack"]}
+      ],
+      "labs": ["Classify data", "Design RBAC and ABAC policies", "Create an audit evidence workflow"],
+      "projects": ["Governed enterprise lakehouse", "Compliance-ready metadata platform"],
+      "assessment": ["Explain PII controls", "Design least privilege access", "Map compliance requirements to platform controls"]
+    },
+    {
+      "id": "observability",
+      "title": "Data Observability",
+      "level": "Production",
+      "estimatedHours": 150,
+      "mission": "Monitor data quality, freshness, completeness, drift, incidents, and reliability across pipelines and products.",
+      "domains": ["Data Quality", "Freshness", "Completeness", "Drift Detection", "Incident Response"],
+      "tools": ["Great Expectations", "Monte Carlo", "OpenLineage", "Prometheus concepts", "PagerDuty concepts"],
+      "lessons": [
+        {"id": "obs-001", "title": "Data Reliability Engineering Foundations", "hours": 16, "type": "Theory", "outputs": ["Reliability model", "SLO taxonomy"]},
+        {"id": "obs-002", "title": "Quality, Freshness, Volume, and Completeness Monitors", "hours": 28, "type": "Implementation", "outputs": ["Monitor suite", "Alert policy"]},
+        {"id": "obs-003", "title": "Schema, Distribution, and Drift Detection", "hours": 22, "type": "Implementation", "outputs": ["Drift detection lab", "Threshold strategy"]},
+        {"id": "obs-004", "title": "Lineage-Aware Incident Response", "hours": 24, "type": "Production", "outputs": ["Blast radius workflow", "Incident timeline"]},
+        {"id": "obs-005", "title": "Reliability Reviews and Continuous Improvement", "hours": 16, "type": "Production", "outputs": ["Postmortem template", "Reliability backlog"]}
+      ],
+      "labs": ["Create data monitors", "Simulate drift", "Run an incident response exercise"],
+      "projects": ["Data observability command center"],
+      "assessment": ["Define data SLOs", "Triage a freshness incident", "Explain lineage-based blast radius"]
+    },
+    {
+      "id": "analytics-engineering",
+      "title": "Analytics Engineering",
+      "level": "Applied",
+      "estimatedHours": 140,
+      "mission": "Bridge data engineering and analytics with dbt, semantic layers, metrics layers, testing, documentation, and stakeholder-ready models.",
+      "domains": ["dbt", "Semantic Layers", "Metrics Layers"],
+      "tools": ["dbt", "MetricFlow", "LookML concepts", "BI semantic models"],
+      "lessons": [
+        {"id": "ae-001", "title": "Analytics Engineering Workflow and Model Layers", "hours": 16, "type": "Theory + Lab", "outputs": ["Staging, intermediate, mart model", "Naming conventions"]},
+        {"id": "ae-002", "title": "dbt Testing, Sources, Docs, and Exposures", "hours": 24, "type": "Implementation", "outputs": ["dbt tests", "Docs and lineage"]},
+        {"id": "ae-003", "title": "Semantic Layers and Metric Definitions", "hours": 24, "type": "Architecture", "outputs": ["Metric specification", "Semantic model"]},
+        {"id": "ae-004", "title": "Metrics Layers and BI Consumption", "hours": 18, "type": "Implementation", "outputs": ["Metrics layer design", "BI contract"]},
+        {"id": "ae-005", "title": "Analytics Production Quality and Change Management", "hours": 16, "type": "Production", "outputs": ["Review checklist", "Metric change workflow"]}
+      ],
+      "labs": ["Build dbt marts", "Define governed metrics", "Create BI-ready semantic models"],
+      "projects": ["Enterprise metrics layer", "Analytics engineering platform"],
+      "assessment": ["Explain semantic consistency", "Design dbt tests", "Prevent metric drift"]
+    },
+    {
+      "id": "ai-data-engineering",
+      "title": "AI and Data Engineering",
+      "level": "Emerging",
+      "estimatedHours": 180,
+      "mission": "Build vector databases, RAG pipelines, AI data pipelines, feature stores, and MLOps foundations into modern data platforms.",
+      "domains": ["Vector Databases", "RAG Pipelines", "AI Data Pipelines", "Feature Stores", "MLOps Foundations"],
+      "tools": ["pgvector", "Pinecone concepts", "OpenAI API", "Feature stores", "MLflow concepts"],
+      "lessons": [
+        {"id": "ai-001", "title": "AI Data Platform Architecture", "hours": 16, "type": "Architecture", "outputs": ["AI data platform map", "Trust boundary notes"]},
+        {"id": "ai-002", "title": "Vector Databases, Embeddings, and Retrieval", "hours": 28, "type": "Implementation", "outputs": ["Vector schema", "Embedding pipeline"]},
+        {"id": "ai-003", "title": "RAG Pipelines for Enterprise Knowledge", "hours": 30, "type": "Implementation", "outputs": ["RAG ingestion pipeline", "Evaluation set"]},
+        {"id": "ai-004", "title": "AI Data Pipelines and Unstructured Data", "hours": 22, "type": "Implementation", "outputs": ["Document processing workflow", "Metadata enrichment"]},
+        {"id": "ai-005", "title": "Feature Stores and MLOps Foundations", "hours": 26, "type": "Architecture", "outputs": ["Feature store design", "Training-serving skew checklist"]},
+        {"id": "ai-006", "title": "Governance, Safety, and Observability for AI Pipelines", "hours": 18, "type": "Production", "outputs": ["AI governance controls", "Evaluation and monitoring plan"]}
+      ],
+      "labs": ["Create an embedding pipeline", "Build a RAG data flow", "Design feature freshness monitoring"],
+      "projects": ["AI data pipeline", "RAG-ready enterprise knowledge platform"],
+      "assessment": ["Explain vector retrieval", "Design RAG ingestion", "Prevent training-serving skew"]
+    }
+  ],
+  "capstones": [
+    {"id": "capstone-batch", "title": "End-to-End Batch Pipeline", "level": "Beginner to Intermediate", "hours": 60, "outcomes": ["Source extraction", "Warehouse modeling", "Orchestration", "Quality checks"]},
+    {"id": "capstone-kafka", "title": "Kafka Streaming Platform", "level": "Advanced", "hours": 80, "outcomes": ["Kafka topics", "Schema registry", "Stateful processing", "Lag monitoring"]},
+    {"id": "capstone-lakehouse", "title": "Lakehouse Platform", "level": "Advanced", "hours": 90, "outcomes": ["Medallion architecture", "Open table format", "Spark jobs", "Governance"]},
+    {"id": "capstone-multicloud", "title": "Multi-Cloud Data Platform", "level": "Enterprise", "hours": 110, "outcomes": ["AWS, Azure, GCP comparison", "Identity model", "Portability tradeoffs", "Cost guardrails"]},
+    {"id": "capstone-fabric", "title": "Enterprise Fabric Implementation", "level": "Enterprise", "hours": 75, "outcomes": ["OneLake", "Fabric pipelines", "Warehouse", "CI/CD"]},
+    {"id": "capstone-modern-stack", "title": "Modern Data Stack Project", "level": "Intermediate", "hours": 65, "outcomes": ["Managed ingestion", "dbt", "Quality", "Cataloging"]},
+    {"id": "capstone-data-mesh", "title": "Data Mesh Implementation", "level": "Enterprise", "hours": 95, "outcomes": ["Domain map", "Data products", "Federated governance", "Platform APIs"]},
+    {"id": "capstone-cdc", "title": "CDC Platform using Debezium and Kafka", "level": "Advanced", "hours": 85, "outcomes": ["Log-based CDC", "Kafka pipeline", "Idempotent merge", "Replay"]},
+    {"id": "capstone-realtime", "title": "Real-Time Analytics Platform", "level": "Advanced", "hours": 90, "outcomes": ["Streaming ingest", "Windowing", "Serving layer", "SLOs"]},
+    {"id": "capstone-enterprise", "title": "Enterprise Data Platform", "level": "Enterprise", "hours": 130, "outcomes": ["Architecture", "Governance", "Observability", "Cloud operations"]}
+  ],
+  "learningContract": {
+    "lessonIncludes": ["Theory", "Architecture Diagrams", "Interactive Visuals", "Code Examples", "Labs", "Quizzes", "Interview Questions", "Real World Use Cases", "Common Mistakes", "Production Best Practices"],
+    "progressTracked": ["Every lesson", "Every quiz", "Every lab", "Every hour studied", "Mastery score by topic", "Weak areas", "Knowledge retention", "Review schedule", "Learning streak"],
+    "adaptationSignals": ["Available study hours", "Quiz misses", "Lab failures", "Stale review intervals", "Weak mastery dimensions", "Skipped prerequisites"]
+  }
+}
